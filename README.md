@@ -1,6 +1,6 @@
 # Data Engineering & Data Science Portfolio
 
-Репозиторий содержит учебные и практические проекты по анализу данных, построению ETL-пайплайнов и машинному обучению. Основной упор сделан на работу с большими данными с использованием **PySpark**, разведочный анализ средствами **Pandas**, исследование внутреннего устройства вычислений в Apache Spark, оркестрацию пайплайнов с помощью **Apache Airflow**, а также практику в классическом ML на табличных данных (**CatBoost**, **scikit-learn**), прогнозирование временных рядов и участие в соревнованиях **Kaggle**.
+Репозиторий содержит учебные и практические проекты по анализу данных, построению ETL-пайплайнов, машинному обучению и глубокому обучению (Deep Learning). Основной упор сделан на работу с большими данными с использованием **PySpark**, разведочный анализ средствами **Pandas**, исследование внутреннего устройства вычислений в Apache Spark, оркестрацию пайплайнов с помощью **Apache Airflow**, а также практику в классическом ML (**CatBoost**, **scikit-learn**), NLP (Spark MLlib), компьютерном зрении (**PyTorch**, CNN) и прогнозировании временных рядов.
 
 ## 📂 Структура репозитория и описание файлов
 
@@ -18,6 +18,15 @@
 *   **`04_spark_ml_regression.ipynb`**
     *   **Тема:** Машинное обучение (Spark MLlib).
     *   **Описание:** Построение регрессионной модели. Сравнение Linear Regression и Random Forest, обработка категориальных признаков (StringIndexer, OneHotEncoder), оценка важности признаков.
+*   **`05_spark_nlp_text_classification_markov.ipynb`**
+    *   **Тема:** NLP и классификация текстов (Spark MLlib).
+    *   **Описание:** Классификация авторов (Чехов, Гоголь, Тургенев) по фрагментам текста с использованием CountVectorizer, TF-IDF и моделей Naive Bayes / Logistic Regression. Включает анализ ошибок (macro-F1), разбор OOV-слов и бонусную задачу: генерацию текста цепями Маркова (1-го и 2-го порядка).
+*   **`06_pytorch_cnn_image_classification_cifar10.ipynb`**
+    *   **Тема:** Компьютерное зрение и глубокое обучение (PyTorch).
+    *   **Описание:** Классификация изображений (3 класса из CIFAR-10: самолёт, птица, лошадь) с помощью сверточной нейронной сети (CNN). Включает создание кастомного Dataset/DataLoader, архитектуру CNN (Conv2d, BatchNorm, ReLU, MaxPool), цикл обучения с валидацией, анализ матрицы ошибок (confusion matrix) и разбор ошибочных предсказаний модели.
+
+### ⚙️ Практические проекты: Оркестрация (Airflow)
+
 *   **`airflow_dags/`** (папка с `first_dag.py` и `second_dag.py`)
     *   **Тема:** Оркестрация ETL-пайплайнов в Apache Airflow.
     *   **Описание:** Два взаимосвязанных DAG-а. Первый забирает данные по API, отправляет их на почту, читает обратно через IMAP, парсит результат и передает его дальше через XCom, после чего запускает второй DAG. Второй DAG принимает параметры от первого и логирует их.
@@ -42,11 +51,12 @@
 
 ## 🛠 Стек технологий
 *   **Языки:** Python, SQL
-*   **Big Data:** Apache Spark (PySpark, Spark SQL, Spark MLlib)
+*   **Big Data & ETL:** Apache Spark (PySpark, Spark SQL, Spark MLlib), Pandas, NumPy
 *   **Оркестрация:** Apache Airflow
-*   **ML:** CatBoost, scikit-learn
+*   **Machine Learning:** CatBoost, scikit-learn, Naive Bayes, Logistic Regression
+*   **Deep Learning & CV:** PyTorch, CNN (Conv2d, BatchNorm, MaxPool)
+*   **NLP:** TF-IDF, CountVectorizer, цепи Маркова
 *   **Time Series:** лаги, rolling-статистики, split по времени, naive baseline
-*   **Обработка данных:** Pandas, NumPy
 *   **Визуализация:** Matplotlib
 *   **Платформы:** Kaggle
 
